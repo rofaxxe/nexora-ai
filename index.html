@@ -3,141 +3,177 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090e">
 <title>NEXORA AI</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;background:#08090d;color:white;
-font-family:Arial,sans-serif;
-min-height:100vh;
-}
-header{
-padding:22px;display:flex;
-justify-content:space-between;
-align-items:center;border-bottom:1px solid #222;
-}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#8b70ff}
-.status{color:#8d82ff;font-size:12px}
-main{max-width:850px;margin:auto;padding:35px 20px}
-h1{font-size:38px;margin-bottom:10px}
-.subtitle{color:#999;line-height:1.6}
-.panel{
-margin-top:30px;background:#11131a;
-border:1px solid #292b38;
-border-radius:18px;padding:20px;
-}
-label{color:#aaa;font-size:13px}
-textarea{
-width:100%;height:130px;margin-top:12px;
-background:#090a10;color:white;
-border:1px solid #343443;border-radius:12px;
-padding:15px;font-size:16px;resize:vertical;
-outline:none;
-}
-button{
-background:#8065ff;color:white;border:0;
-padding:14px 20px;border-radius:11px;
-font-size:15px;font-weight:bold;cursor:pointer;
-}
-button:active{opacity:.7}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.tools{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:12px;margin-top:22px;
-}
-.tool{
-background:#141620;border:1px solid #292b38;
-padding:19px;border-radius:14px;
-cursor:pointer;
-}
-.tool h3{margin:0 0 8px}
-.tool p{color:#999;font-size:13px;margin:0}
-#result{
-white-space:pre-wrap;line-height:1.6;
-color:#ddd;margin-top:18px;
-}
-footer{text-align:center;color:#666;padding:35px;font-size:12px}
-@media(max-width:500px){
-h1{font-size:30px}
+body{margin:0;background:#09090e;color:#f5f5f7;font-family:Arial,sans-serif}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{width:245px;background:#101016;border-right:1px solid #25252e;padding:22px;display:flex;flex-direction:column;gap:20px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#9475ff}
+.new{background:#8062f5;border:0;color:white;border-radius:10px;padding:13px;font-weight:bold}
+.nav{color:#aaa;padding:11px;border-radius:9px;cursor:pointer}
+.nav.active,.nav:hover{background:#22202e;color:white}
+.sidebottom{margin-top:auto;color:#777;font-size:12px}
+main{flex:1;min-width:0}
+.top{height:67px;border-bottom:1px solid #25252e;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.online{font-size:12px;color:#8e80ff}
+.content{max-width:850px;margin:auto;padding:45px 22px}
+.hero{text-align:center;margin:25px 0 38px}
+.hero h1{font-size:40px;margin:12px 0}
+.hero p{color:#92929d;line-height:1.6}
+.tag{color:#a38aff;font-size:12px;letter-spacing:3px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:25px}
+.tool{background:#14141d;border:1px solid #292936;color:white;border-radius:12px;padding:16px 9px;text-align:left}
+.tool:hover{border-color:#8062f5}
+.tool b{display:block;font-size:13px;margin-bottom:7px}
+.tool small{color:#858592;font-size:11px}
+.chat{background:#13131b;border:1px solid #292936;border-radius:17px;padding:18px}
+.messages{min-height:170px;max-height:430px;overflow:auto;display:flex;flex-direction:column;gap:15px}
+.msg{max-width:90%;padding:13px 15px;border-radius:13px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:#6950c9;color:white}
+.assistant{align-self:flex-start;background:#22222d;color:#eee}
+.empty{text-align:center;color:#777;padding:38px 5px}
+.inputbox{margin-top:15px;background:#0b0b12;border:1px solid #353541;border-radius:13px;padding:12px}
+textarea{width:100%;resize:vertical;min-height:75px;max-height:180px;background:transparent;color:white;border:0;outline:0;font-size:15px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.controls span{color:#777;font-size:11px}
+.send{background:#8062f5;color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:bold}
+.secondary{background:#242430;color:#ddd;border:0;border-radius:9px;padding:10px}
+.footer{text-align:center;color:#656571;font-size:11px;margin:25px}
+.mobilemenu{display:none;background:none;color:white;border:0;font-size:22px}
+@media(max-width:700px){
+.sidebar{display:none;position:fixed;z-index:5;inset:0 auto 0 0}
+.sidebar.open{display:flex}
+.mobilemenu{display:block}
+.content{padding:25px 14px}
+.hero h1{font-size:31px}
+.tools{grid-template-columns:repeat(2,1fr)}
+.top{padding:0 15px}
 }
 </style>
 </head>
 <body>
-<header>
+<div class="app">
+<aside class="sidebar" id="sidebar">
 <div class="logo">NEXORA<span> AI</span></div>
-<div class="status">● ONLINE</div>
-</header>
+<button class="new" onclick="newChat()">＋ Новый чат</button>
+<div class="nav active" onclick="newChat()">✦ AI Chat</div>
+<div class="nav" onclick="choose('AI Writer')">✎ AI Writer</div>
+<div class="nav" onclick="choose('AI Study')">▣ AI Study</div>
+<div class="nav" onclick="choose('AI Ideas')">✧ AI Ideas</div>
+<div class="sidebottom">
+NEXORA AI v2.0<br><br>
+Твоя AI-платформа
+</div>
+</aside>
 
 <main>
-<p class="status">YOUR AI PLATFORM</p>
-<h1>Добро пожаловать<br>в NEXORA AI.</h1>
-<p class="subtitle">
-Твоя универсальная платформа для идей,
-творчества, учёбы и продуктивности.
-</p>
+<header class="top">
+<button class="mobilemenu" onclick="menu()">☰</button>
+<strong>NEXORA AI</strong>
+<span class="online">● ONLINE</span>
+</header>
 
-<div class="panel">
-<label>ЧТО ХОЧЕШЬ СДЕЛАТЬ?</label>
-<textarea id="prompt" placeholder="Напиши свой запрос..."></textarea>
-<div class="actions">
-<button onclick="generate()">Создать результат ↗</button>
-<button onclick="clearText()" style="background:#292b38">Очистить</button>
-</div>
-<div id="result"></div>
+<section class="content">
+<div class="hero">
+<div class="tag">YOUR INTELLIGENT PLATFORM</div>
+<h1>Чем могу помочь?</h1>
+<p>Идеи, творчество, обучение и продуктивность.<br>Всё в одном месте.</p>
 </div>
 
-<h2 style="margin-top:35px">Инструменты</h2>
 <div class="tools">
-<div class="tool" onclick="selectTool('AI Chat')">
-<h3>✦ AI Chat</h3><p>Общение и идеи</p>
+<button class="tool" onclick="choose('AI Chat')"><b>✦ AI Chat</b><small>Общение</small></button>
+<button class="tool" onclick="choose('AI Writer')"><b>✎ AI Writer</b><small>Тексты</small></button>
+<button class="tool" onclick="choose('AI Study')"><b>▣ AI Study</b><small>Обучение</small></button>
+<button class="tool" onclick="choose('AI Ideas')"><b>✧ AI Ideas</b><small>Идеи</small></button>
 </div>
-<div class="tool" onclick="selectTool('AI Writer')">
-<h3>✎ AI Writer</h3><p>Создание текстов</p>
-</div>
-<div class="tool" onclick="selectTool('AI Study')">
-<h3>▣ AI Study</h3><p>Помощь с учёбой</p>
-</div>
-<div class="tool" onclick="selectTool('AI Ideas')">
-<h3>✧ AI Ideas</h3><p>Новые идеи</p>
-</div>
-</div>
-</main>
 
-<footer>NEXORA AI © 2026 · ALL RIGHTS RESERVED</footer>
+<div class="chat">
+<div style="display:flex;justify-content:space-between;margin-bottom:15px">
+<strong id="mode">✦ AI Chat</strong>
+<button class="secondary" onclick="newChat()">Очистить</button>
+</div>
+<div class="messages" id="messages">
+<div class="empty">✦<br><br>Начни новый разговор с NEXORA AI</div>
+</div>
+<div class="inputbox">
+<textarea id="prompt" placeholder="Напиши свой запрос..." onkeydown="keyboard(event)"></textarea>
+<div class="controls">
+<span>Enter — отправить</span>
+<button class="send" onclick="send()">Отправить ↗</button>
+</div>
+</div>
+</div>
+<div class="footer">NEXORA AI © 2026 · DEMO VERSION</div>
+</section>
+</main>
+</div>
 
 <script>
-let currentTool = "AI Chat";
-
-function selectTool(name){
-currentTool = name;
-document.getElementById("result").textContent =
-"Выбран инструмент: " + name +
-"\nНапиши запрос в поле выше.";
+let mode="AI Chat";
+let history=[];
+function choose(name){
+mode=name;
+document.getElementById("mode").textContent="✦ "+name;
+document.getElementById("sidebar").classList.remove("open");
 document.getElementById("prompt").focus();
 }
-
-function generate(){
-const value = document.getElementById("prompt").value.trim();
-const result = document.getElementById("result");
-
-if(!value){
-result.textContent = "Сначала напиши свой запрос.";
-return;
+function menu(){
+document.getElementById("sidebar").classList.toggle("open");
 }
-
-result.textContent =
-"Твой запрос принят!\n\nИнструмент: " +
-currentTool +
-"\nЗапрос: " + value +
-"\n\nЭто демонстрационная версия NEXORA AI. Для настоящих ответов искусственного интеллекта следующим этапом подключим AI API.";
+function addMessage(text,type){
+const box=document.getElementById("messages");
+const empty=box.querySelector(".empty");
+if(empty)empty.remove();
+const el=document.createElement("div");
+el.className="msg "+type;
+el.textContent=text;
+box.appendChild(el);
+box.scrollTop=box.scrollHeight;
 }
-
-function clearText(){
-document.getElementById("prompt").value = "";
-document.getElementById("result").textContent = "";
+function send(){
+const input=document.getElementById("prompt");
+const text=input.value.trim();
+if(!text)return;
+addMessage(text,"user");
+input.value="";
+let answer="";
+if(mode==="AI Study"){
+answer="Учебный режим выбран!\n\nТвой запрос: "+text+"\n\nЭто демонстрация интерфейса. Для реальных объяснений подключим AI-модель.";
+}else if(mode==="AI Writer"){
+answer="Режим создания текстов выбран!\n\nТвой запрос: "+text+"\n\nДля настоящей генерации текста потребуется подключение AI-модели.";
+}else if(mode==="AI Ideas"){
+answer="Режим идей выбран!\n\nТвой запрос: "+text+"\n\nНастоящую генерацию идей подключим на следующем этапе.";
+}else{
+answer="Запрос принят!\n\n"+text+"\n\nNEXORA AI сейчас работает в демонстрационном режиме. Для интеллектуальных ответов необходимо подключить настоящую AI-модель.";
 }
+addMessage(answer,"assistant");
+history.push({question:text,answer:answer});
+try{localStorage.setItem("nexora_history",JSON.stringify(history))}catch(e){}
+}
+function keyboard(e){
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();send();
+}
+}
+function newChat(){
+history=[];
+document.getElementById("messages").innerHTML='<div class="empty">✦<br><br>Начни новый разговор с NEXORA AI</div>';
+try{localStorage.removeItem("nexora_history")}catch(e){}
+}
+try{
+const saved=JSON.parse(localStorage.getItem("nexora_history")||"[]");
+saved.forEach(item=>{
+addMessage(item.question,"user");
+addMessage(item.answer,"assistant");
+});
+history=saved;
+}catch(e){}
 </script>
 </body>
 </html>
