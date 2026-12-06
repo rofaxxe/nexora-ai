@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#08090d;color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+header{
+padding:22px;display:flex;
+justify-content:space-between;
+align-items:center;border-bottom:1px solid #222;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#8b70ff}
+.status{color:#8d82ff;font-size:12px}
+main{max-width:850px;margin:auto;padding:35px 20px}
+h1{font-size:38px;margin-bottom:10px}
+.subtitle{color:#999;line-height:1.6}
+.panel{
+margin-top:30px;background:#11131a;
+border:1px solid #292b38;
+border-radius:18px;padding:20px;
+}
+label{color:#aaa;font-size:13px}
+textarea{
+width:100%;height:130px;margin-top:12px;
+background:#090a10;color:white;
+border:1px solid #343443;border-radius:12px;
+padding:15px;font-size:16px;resize:vertical;
+outline:none;
+}
+button{
+background:#8065ff;color:white;border:0;
+padding:14px 20px;border-radius:11px;
+font-size:15px;font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.tools{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;margin-top:22px;
+}
+.tool{
+background:#141620;border:1px solid #292b38;
+padding:19px;border-radius:14px;
+cursor:pointer;
+}
+.tool h3{margin:0 0 8px}
+.tool p{color:#999;font-size:13px;margin:0}
+#result{
+white-space:pre-wrap;line-height:1.6;
+color:#ddd;margin-top:18px;
+}
+footer{text-align:center;color:#666;padding:35px;font-size:12px}
+@media(max-width:500px){
+h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXORA<span> AI</span></div>
+<div class="status">● ONLINE</div>
+</header>
+
+<main>
+<p class="status">YOUR AI PLATFORM</p>
+<h1>Добро пожаловать<br>в NEXORA AI.</h1>
+<p class="subtitle">
+Твоя универсальная платформа для идей,
+творчества, учёбы и продуктивности.
+</p>
+
+<div class="panel">
+<label>ЧТО ХОЧЕШЬ СДЕЛАТЬ?</label>
+<textarea id="prompt" placeholder="Напиши свой запрос..."></textarea>
+<div class="actions">
+<button onclick="generate()">Создать результат ↗</button>
+<button onclick="clearText()" style="background:#292b38">Очистить</button>
+</div>
+<div id="result"></div>
+</div>
+
+<h2 style="margin-top:35px">Инструменты</h2>
+<div class="tools">
+<div class="tool" onclick="selectTool('AI Chat')">
+<h3>✦ AI Chat</h3><p>Общение и идеи</p>
+</div>
+<div class="tool" onclick="selectTool('AI Writer')">
+<h3>✎ AI Writer</h3><p>Создание текстов</p>
+</div>
+<div class="tool" onclick="selectTool('AI Study')">
+<h3>▣ AI Study</h3><p>Помощь с учёбой</p>
+</div>
+<div class="tool" onclick="selectTool('AI Ideas')">
+<h3>✧ AI Ideas</h3><p>Новые идеи</p>
+</div>
+</div>
+</main>
+
+<footer>NEXORA AI © 2026 · ALL RIGHTS RESERVED</footer>
+
+<script>
+let currentTool = "AI Chat";
+
+function selectTool(name){
+currentTool = name;
+document.getElementById("result").textContent =
+"Выбран инструмент: " + name +
+"\nНапиши запрос в поле выше.";
+document.getElementById("prompt").focus();
+}
+
+function generate(){
+const value = document.getElementById("prompt").value.trim();
+const result = document.getElementById("result");
+
+if(!value){
+result.textContent = "Сначала напиши свой запрос.";
+return;
+}
+
+result.textContent =
+"Твой запрос принят!\n\nИнструмент: " +
+currentTool +
+"\nЗапрос: " + value +
+"\n\nЭто демонстрационная версия NEXORA AI. Для настоящих ответов искусственного интеллекта следующим этапом подключим AI API.";
+}
+
+function clearText(){
+document.getElementById("prompt").value = "";
+document.getElementById("result").textContent = "";
+}
+</script>
+</body>
+</html>
